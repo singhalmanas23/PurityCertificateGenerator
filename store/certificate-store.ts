@@ -230,10 +230,8 @@ export const useCertificateStore = create<CertificateState>()((set, get) => ({
     try {
       const created = await apiPost<GasTemplate>("/api/gas-templates", template);
       set((s) => ({ gasTemplates: [...s.gasTemplates, created] }));
-      return created;
     } catch {
       set((s) => ({ gasTemplates: [...s.gasTemplates, template] }));
-      return template;
     }
   },
 
